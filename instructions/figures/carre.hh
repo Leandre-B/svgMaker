@@ -17,7 +17,7 @@ public:
     }
 
 
-    void svg(Contexte const & contexte) const {
+    void svg(Contexte const & contexte) const override{
         std::cout 
             << "<rect width=\"" << _taille->calculer(contexte)
             << "\" height=\""   << _taille->calculer(contexte)

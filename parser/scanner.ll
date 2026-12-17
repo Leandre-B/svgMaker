@@ -33,10 +33,12 @@ afficher return token::PRINT;
 "/" return '/';
 "(" return '(';
 ")" return ')';
-RAC return token::RAC;
 "^" return '^';
 "=" return '=';
-carre return token::CARRE;
+RAC return token::RAC;
+
+carre       return token::CARRE;
+rectangle   return token::RECTANGLE;
 
 [0-9]+(\.[0-9]+)?      {
     yylval->build<double>(std::atof(YYText()));

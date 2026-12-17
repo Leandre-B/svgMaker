@@ -18,6 +18,7 @@
     #include "affectation.hh"
     #include "affichage.hh"
     #include "figures/carre.hh"
+    #include "figures/rectangle.hh"
 
     class Scanner;
     class Driver;
@@ -45,6 +46,7 @@
 %token <std::string> IDENT
 
 %token CARRE
+%token RECTANGLE
 
 %type <ListeInstructions> lignes
 %type <InstructionPtr> instruction
@@ -104,6 +106,9 @@ affichage:
 figure:
     CARRE operation operation operation {
         $$ = std::shared_ptr<Figure>(new Carre($2, $3, $4));
+    }
+    | RECTANGLE operation operation operation operation operation operation operation operation {
+        $$ = std::shared_ptr<Figure>(new Rectangle($2, $3, $4, $5, $6, $7, $8, $9));
     }
 
 operation:
