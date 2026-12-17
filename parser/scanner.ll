@@ -36,6 +36,7 @@ afficher return token::PRINT;
 RAC return token::RAC;
 "^" return '^';
 "=" return '=';
+carre return token::CARRE;
 
 [0-9]+(\.[0-9]+)?      {
     yylval->build<double>(std::atof(YYText()));

@@ -14,6 +14,7 @@ public:
 
     double lire(const std::string & nom) const;
     void affecter(const std::string& nom, double valeur);
+    void afficher() const;
 };
 
 

@@ -1,4 +1,6 @@
 #include "contexte.hh"
+#include <iostream>
+
 
 double Contexte::lire(const std::string& nom) const{
     return variables.at(nom);

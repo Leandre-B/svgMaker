@@ -17,6 +17,7 @@
     #include "bloc.hh"
     #include "affectation.hh"
     #include "affichage.hh"
+    #include "figures/carre.hh"
 
     class Scanner;
     class Driver;
@@ -43,11 +44,14 @@
 %token <double> NUMBER
 %token <std::string> IDENT
 
+%token CARRE
+
 %type <ListeInstructions> lignes
 %type <InstructionPtr> instruction
 %type <ExpressionPtr> operation
 %type <InstructionPtr> affichage
 %type <InstructionPtr> affectation
+%type <std::shared_ptr<Figure>> figure
 
 %left '+' '-'
 %left '*' '/'
@@ -82,6 +86,10 @@ instruction:
     | affichage {
         $$ = std::move($1);
     }
+    | figure {
+        $$ = std::move($1);
+        driver.ajouterFigure(std::static_pointer_cast<Figure>($$));
+    }
 
 affectation:
     IDENT '=' operation {
@@ -91,6 +99,11 @@ affectation:
 affichage:
     PRINT operation {
         $$ = std::make_shared<Affichage>($2);
+    }
+
+figure:
+    CARRE operation operation operation {
+        $$ = std::shared_ptr<Figure>(new Carre($2, $3, $4));
     }
 
 operation:

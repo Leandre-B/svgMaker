@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED on)
 set(CMAKE_CXX_EXTENSIONS off)
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU")
-    add_compile_options(-Wall -Wpedantic)
+    add_compile_options(-Wall -Wpedantic -g)
 endif()
 
 find_package(BISON)
@@ -30,6 +30,8 @@ file(GLOB INTRUCTION_HEADERS
     instructions/affichage.hh
     instructions/bloc.hh
     dessin/canevas.hh
+    instructions/figures/carre.hh
+    instructions/figures/figure.hh
     )
 
 file(GLOB DESSIN_HEADERS
@@ -42,6 +44,7 @@ add_library(expressions
     expressions/expressionUnaire.cc
     expressions/constante.cc
     expressions/variable.cc
+
     ${EXPRESSION_HEADERS}
     )
 
