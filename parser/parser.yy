@@ -38,8 +38,7 @@
     #define yylex scanner.yylex
 }
 
-%token NL
-%token END
+%token END_LIGNE
 %token PRINT
 %token <double> NUMBER
 %token <std::string> IDENT
@@ -49,6 +48,7 @@
 %token TRIANGLE
 %token CERCLE
 %token LIGNE
+%token CHEMIN
 
 %type <ListeInstructions> lignes
 %type <InstructionPtr> instruction
@@ -56,7 +56,9 @@
 %type <InstructionPtr> affichage
 %type <InstructionPtr> affectation
 %type <std::shared_ptr<Figure>> figure
+%type <std::vector<ExpressionPtr>> chemins
 
+%left ','
 %left '+' '-'
 %left '*' '/'
 %precedence NEG
@@ -74,10 +76,10 @@ lignes:
     %empty {
         $$ = ListeInstructions{};
     }
-    | lignes NL {
+    | lignes END_LIGNE {
         $$ = std::move($1);
     }
-    | lignes instruction NL {
+    | lignes instruction END_LIGNE {
         $1.push_back(std::move($2));
         $$ = std::move($1);
     }
@@ -120,6 +122,20 @@ figure:
     }
     | LIGNE operation operation operation operation {
         $$ = std::shared_ptr<Figure>(new Ligne($2, $3, $4, $5));
+    }
+    | CHEMIN operation operation ',' operation operation chemins {
+        $$ = std::shared_ptr<Figure>(new Chemin($2, $3, $5, $6, $7));
+    }
+
+chemins:
+    
+    %empty {
+        $$ = std::vector<ExpressionPtr>{};
+    }
+    | chemins ',' operation operation {
+        $1.push_back(std::move($3));
+        $1.push_back(std::move($4));
+        $$ = std::move($1);
     }
 
 operation:
