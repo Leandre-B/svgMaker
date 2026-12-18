@@ -16,6 +16,5 @@ void Canevas::ecrireSvg(double largeur, double hauteur, const Contexte & context
 }
 
 void Canevas::ajouterFigure(const std::shared_ptr<Figure> & figure) {
-    // on push au debut pour que les formes ajoutées en derniers soient affiché en premier
-    svg_figures.push_front(figure);
+    svg_figures.push_back(figure);
 }
