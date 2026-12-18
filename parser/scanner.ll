@@ -24,7 +24,6 @@ using token = yy::Parser::token;
     yylval = lval;
 %}
 
-afficher return token::PRINT;
 
 "+" return '+';
 "*" return '*';
@@ -42,10 +41,18 @@ RAC return token::RAC;
 
 carre       return token::CARRE;
 rectangle   return token::RECTANGLE;
-triangle   return token::TRIANGLE;
-cercle   return token::CERCLE;
-ligne   return token::LIGNE;
-chemin  return token::CHEMIN;
+triangle    return token::TRIANGLE;
+cercle      return token::CERCLE;
+ligne       return token::LIGNE;
+chemin      return token::CHEMIN;
+texte       return token::TEXTE;
+taille      return token::TAILLE;
+
+\"(?:[^\"\\]|\\.)*\"  {
+    yylval->build<std::string>(YYText());
+    return token::STRING; 
+
+}
 
 [0-9]+(\.[0-9]+)?      {
     yylval->build<double>(std::atof(YYText()));
@@ -56,6 +63,7 @@ chemin  return token::CHEMIN;
     yylval->build<std::string>(YYText());
     return token::IDENT;
 }
+
 
 [ \t]+          {
 

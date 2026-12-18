@@ -2,7 +2,15 @@
 
 #include <iostream>
 
-void Canevas::ecrireSvg(double largeur, double hauteur, const Contexte & contexte) const {
+
+void Canevas::setSize(ExpressionPtr largeur, ExpressionPtr hauteur) {
+    _largeur = largeur;
+    _hauteur = hauteur;
+}
+
+void Canevas::ecrireSvg(const Contexte & contexte) const {
+    size_t largeur = _largeur != nullptr ? _largeur->calculer(contexte) : 500;
+    size_t hauteur = _hauteur != nullptr ? _hauteur->calculer(contexte) : 500; 
     std::cout << "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
               << "<svg xmlns=\"http://www.w3.org/2000/svg\""
               << " width=\"" << largeur << "\""

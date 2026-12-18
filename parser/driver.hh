@@ -9,6 +9,7 @@
 class Driver {
 public:
     void initProgram(InstructionPtr programme);
+    void initProgram(InstructionPtr programme, ExpressionPtr largeur, ExpressionPtr hauteur);
     void executer();
     void ajouterFigure(const std::shared_ptr<Figure> & figure);
 

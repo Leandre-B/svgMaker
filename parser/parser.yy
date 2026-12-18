@@ -39,9 +39,12 @@
 }
 
 %token END_LIGNE
-%token PRINT
+%token PRINTprogramme
 %token <double> NUMBER
 %token <std::string> IDENT
+%token <std::string> STRING
+
+%token TAILLE
 
 %token CARRE
 %token RECTANGLE
@@ -49,11 +52,12 @@
 %token CERCLE
 %token LIGNE
 %token CHEMIN
+%token TEXTE
 
 %type <ListeInstructions> lignes
 %type <InstructionPtr> instruction
 %type <ExpressionPtr> operation
-%type <InstructionPtr> affichage
+%type <ExpressionPtr> atome
 %type <InstructionPtr> affectation
 %type <std::shared_ptr<Figure>> figure
 %type <std::vector<ExpressionPtr>> chemins
@@ -68,9 +72,13 @@
 %%
 
 programme:
-    lignes {
+    TAILLE atome atome END_LIGNE lignes {
+        driver.initProgram(std::make_shared<Bloc>($5), $2, $3);
+    }
+    | lignes {
         driver.initProgram(std::make_shared<Bloc>($1));
     }
+;
 
 lignes:
     %empty {
@@ -89,54 +97,70 @@ instruction:
     affectation {
         $$ = std::move($1);
     }
-    | affichage {
-        $$ = std::move($1);
-    }
     | figure {
         $$ = std::move($1);
         driver.ajouterFigure(std::static_pointer_cast<Figure>($$));
     }
+;
 
 affectation:
     IDENT '=' operation {
         $$ = std::make_shared<Affectation>($1, $3);
     }
+    // | IDENT '=' figure {
+    //     $$ = std::make_shared<Affectation>($1, $3);
+    // }
+;
 
-affichage:
-    PRINT operation {
-        $$ = std::make_shared<Affichage>($2);
-    }
 
 figure:
-    CARRE operation operation operation {
+    CARRE atome atome atome {
         $$ = std::shared_ptr<Figure>(new Carre($2, $3, $4));
     }
-    | RECTANGLE operation operation operation operation operation operation operation operation {
+    | RECTANGLE atome atome atome atome atome atome atome atome {
         $$ = std::shared_ptr<Figure>(new Rectangle($2, $3, $4, $5, $6, $7, $8, $9));
     }
-    | TRIANGLE operation operation operation operation {
+    | TRIANGLE atome atome atome atome {
         $$ = std::shared_ptr<Figure>(new Triangle($2, $3, $4, $5));
     }
-    | CERCLE operation operation operation {
+    | CERCLE atome atome atome {
         $$ = std::shared_ptr<Figure>(new Cercle($2, $3, $4));
     }
-    | LIGNE operation operation operation operation {
+    | LIGNE atome atome atome atome {
         $$ = std::shared_ptr<Figure>(new Ligne($2, $3, $4, $5));
     }
-    | CHEMIN operation operation ',' operation operation chemins {
+    | CHEMIN atome atome ',' atome atome chemins {
         $$ = std::shared_ptr<Figure>(new Chemin($2, $3, $5, $6, $7));
     }
+    | TEXTE atome atome STRING STRING {
+        $$ = std::shared_ptr<Figure>(new Texte($2, $3, $4, $5));
+    }
+;
 
 chemins:
     
     %empty {
         $$ = std::vector<ExpressionPtr>{};
     }
-    | chemins ',' operation operation {
+    | chemins ',' atome atome {
         $1.push_back(std::move($3));
         $1.push_back(std::move($4));
         $$ = std::move($1);
     }
+;
+
+
+atome: 
+    '(' operation ')'{
+        $$ = $2;
+    } 
+    | IDENT {
+        $$ = std::make_shared<Variable>($1);
+    } 
+    | NUMBER {
+        $$ = std::make_shared<Constante>($1);
+    }
+;
 
 operation:
     NUMBER {
@@ -169,7 +193,7 @@ operation:
     | '-' operation %prec NEG {
         $$ = std::make_shared<ExpressionUnaire>($2, OperateurUnaire::neg);
     }
-
+;
 
 %%
 
