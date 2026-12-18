@@ -1,0 +1,7 @@
+#include "carre.hh"
+#include "rectangle.hh"
+#include "triangle.hh"
+#include "cercle.hh"
+#include "ligne.hh"
+//#include "chemin.hh"
+//#include "texte.hh"

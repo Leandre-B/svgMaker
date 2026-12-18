@@ -30,9 +30,7 @@ file(GLOB INTRUCTION_HEADERS
     instructions/affichage.hh
     instructions/bloc.hh
     dessin/canevas.hh
-    instructions/figures/figure.hh
-    instructions/figures/carre.hh
-    instructions/figures/rectangle.hh
+    instructions/figures/figures.hh
     )
 
 file(GLOB DESSIN_HEADERS

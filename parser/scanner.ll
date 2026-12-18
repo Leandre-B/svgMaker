@@ -39,6 +39,9 @@ RAC return token::RAC;
 
 carre       return token::CARRE;
 rectangle   return token::RECTANGLE;
+triangle   return token::TRIANGLE;
+cercle   return token::CERCLE;
+ligne   return token::LIGNE;
 
 [0-9]+(\.[0-9]+)?      {
     yylval->build<double>(std::atof(YYText()));

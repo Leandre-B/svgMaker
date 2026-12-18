@@ -9,7 +9,7 @@ void Driver::initProgram(InstructionPtr programme) {
 
 void Driver::executer() {
     _programme->executer(_variables);
-    _canevas.ecrireSvg(400, 300, _variables);
+    _canevas.ecrireSvg(500, 500, _variables);
 }
 
 void Driver::ajouterFigure(const std::shared_ptr<Figure> & figure) {

@@ -17,8 +17,7 @@
     #include "bloc.hh"
     #include "affectation.hh"
     #include "affichage.hh"
-    #include "figures/carre.hh"
-    #include "figures/rectangle.hh"
+    #include "figures/figures.hh"
 
     class Scanner;
     class Driver;
@@ -47,6 +46,9 @@
 
 %token CARRE
 %token RECTANGLE
+%token TRIANGLE
+%token CERCLE
+%token LIGNE
 
 %type <ListeInstructions> lignes
 %type <InstructionPtr> instruction
@@ -109,6 +111,15 @@ figure:
     }
     | RECTANGLE operation operation operation operation operation operation operation operation {
         $$ = std::shared_ptr<Figure>(new Rectangle($2, $3, $4, $5, $6, $7, $8, $9));
+    }
+    | TRIANGLE operation operation operation operation {
+        $$ = std::shared_ptr<Figure>(new Triangle($2, $3, $4, $5));
+    }
+    | CERCLE operation operation operation {
+        $$ = std::shared_ptr<Figure>(new Cercle($2, $3, $4));
+    }
+    | LIGNE operation operation operation operation {
+        $$ = std::shared_ptr<Figure>(new Ligne($2, $3, $4, $5));
     }
 
 operation:
